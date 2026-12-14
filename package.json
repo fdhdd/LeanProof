@@ -1,0 +1,24 @@
+{
+  "name": "leanproof-day1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/plugin.js", "./checker": "./dist/checker.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "node dist/cli.js",
+    "test": "node --test tests/checker.test.mjs",
+    "plugin:smoke": "node scripts/plugin-smoke.mjs",
+    "verify": "node scripts/verify.mjs",
+    "day1": "node scripts/day1.mjs",
+    "demo:reset": "node scripts/reset-demo.mjs",
+    "dsh": "dsh"
+  },
+  "engines": { "node": ">=24.9.0" },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "3.19.0"
+  },
+  "devDependencies": { "@types/node": "24.10.0", "typescript": "5.9.3" }
+}
