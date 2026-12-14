@@ -1,0 +1,5 @@
+name = "leanproof_showcase"
+version = "0.4.0"
+defaultTargets = ["Showcase"]
+[[lean_lib]]
+name = "Showcase"
