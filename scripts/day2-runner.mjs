@@ -11,7 +11,7 @@ export const inject = ['agentLoop', 'agents', 'tools', 'llm']
 const root = fileURLToPath(new URL('../', import.meta.url))
 
 /** Deterministic test provider. The Agent loop, tool pipeline and Lean execution remain real. */
-class OfflineDemoAdapter extends LlmAdapter {
+export class OfflineDemoAdapter extends LlmAdapter {
   async *stream(options) {
     options.signal?.throwIfAborted()
     const last = options.messages.at(-1)

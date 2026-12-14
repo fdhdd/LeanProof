@@ -1,6 +1,6 @@
 {
   "name": "leanproof",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "node dist/cli.js",
-    "test": "node --test --test-concurrency=1 tests/checker.test.mjs tests/diagnostics.test.mjs tests/plugin.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/checker.test.mjs tests/diagnostics.test.mjs tests/plugin.test.mjs tests/stability.test.mjs",
     "plugin:smoke": "node scripts/plugin-smoke.mjs",
     "verify": "node scripts/verify.mjs",
     "day1": "node scripts/day1.mjs",
@@ -18,7 +18,11 @@
     "dsh": "dsh",
     "day2": "node scripts/day2.mjs",
     "agent:demo": "node scripts/verify-day2.mjs",
-    "tool:check": "node scripts/tool-check.mjs"
+    "tool:check": "node scripts/tool-check.mjs",
+    "day3": "node scripts/day3.mjs",
+    "stages:verify": "node scripts/verify-stages.mjs",
+    "agent:repeat": "node scripts/verify-day3-agent.mjs",
+    "demo:record": "node scripts/record-demo.mjs"
   },
   "engines": {
     "node": ">=24.9.0"

@@ -80,7 +80,9 @@ test('unloading revokes the tool, drains work and permits exactly one fresh regi
     const pending = world.invoke({ filePath: 'Success.lean' })
     await new Promise(resolve => setTimeout(resolve, 50))
     await world.fiber.dispose()
-    assert.equal((await pending).isError, true)
+    const interrupted = await pending
+    assert.equal(interrupted.isError, true)
+    assert.equal(interrupted.error.info.code, 'LEANPROOF_UNLOADED')
     assert.equal(world.ctx.tools.get('lean_check'), undefined)
     const replacement = world.ctx.plugin(LeanProof, { projectDir, timeoutMs: 30000 })
     await replacement.await()

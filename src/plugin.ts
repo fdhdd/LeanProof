@@ -3,11 +3,17 @@ import path from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
 import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
+import { HarnessError } from '@deepseek-ai/dsh-llm'
 import { checkFile, type CheckResult } from './checker.js'
 import { resultSchema, renderResult } from './tool-output.js'
 
 export const name = 'leanproof'
 export const inject = ['tools']
+
+/** An accepted invocation whose owning plugin has been unloaded. */
+export class LeanProofUnloadedError extends HarnessError {
+  constructor() { super('LeanProof plugin was unloaded; reload the plugin before checking again.', 'LEANPROOF_UNLOADED') }
+}
 
 export interface Config {
   projectDir: string
@@ -31,10 +37,10 @@ export function apply(ctx: Context, config: Config): void {
   let accepting = true
   const active = new Map<AbortController, Promise<CheckResult>>()
   ctx.effect(() => {
-    console.log('[LeanProof] initialized ' + JSON.stringify({ projectDir, timeoutMs: config.timeoutMs, stage: 'day2' }))
+    console.log('[LeanProof] initialized ' + JSON.stringify({ projectDir, timeoutMs: config.timeoutMs, stage: 'day3' }))
     return async () => {
       accepting = false
-      for (const controller of active.keys()) controller.abort(new DOMException('LeanProof unloaded.', 'AbortError'))
+      for (const controller of active.keys()) controller.abort(new LeanProofUnloadedError())
       await Promise.allSettled(active.values())
       console.log('[LeanProof] disposed')
     }
@@ -53,7 +59,7 @@ export function apply(ctx: Context, config: Config): void {
       if (args.projectDir !== undefined && !path.isAbsolute(args.projectDir)) throw new ToolArgsError(['projectDir must be absolute.'])
       if (args.timeoutMs !== undefined && (args.timeoutMs < 1 || args.timeoutMs > 60000)) throw new ToolArgsError(['timeoutMs must be between 1 and 60000.'])
       exec.signal.throwIfAborted()
-      if (!accepting) throw new DOMException('LeanProof is no longer accepting calls.', 'AbortError')
+      if (!accepting) throw new LeanProofUnloadedError()
       const controller = new AbortController()
       const forward = () => controller.abort(exec.signal.reason)
       exec.signal.addEventListener('abort', forward, { once: true })

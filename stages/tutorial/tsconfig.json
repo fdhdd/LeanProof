@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../reports/day3/stage-build"
+  },
+  "include": [
+    "01-entry/**/*.ts",
+    "02-checker/**/*.ts",
+    "03-config/**/*.ts",
+    "04-tool-definition/**/*.ts",
+    "05-registration/**/*.ts"
+  ]
+}
