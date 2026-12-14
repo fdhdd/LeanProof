@@ -1,0 +1,11 @@
+node_modules/
+dist/
+reports/
+.dsh*/
+.lake/
+.env*
+.credentials*
+*.log
+*.patch.yml
+materials/demo/
+*.tmp
