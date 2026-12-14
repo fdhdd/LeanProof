@@ -1,10 +1,11 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import { realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
+import { parseDiagnostics, type Diagnostic } from './diagnostics.js'
 
 export type CheckStatus = 'success' | 'compilation_failed' | 'execution_error' | 'timeout' | 'cancelled'
 
-/** Request supplied by a CLI today, and by a DSH tool in the next stage. */
+/** Request shared by the independent CLI and DSH lean_check tool. */
 export interface CheckRequest {
   projectDir: string
   filePath: string
@@ -19,11 +20,11 @@ export interface CheckOptions {
   maxOutputBytes?: number
 }
 
-/** Day 1 preserves raw output; populated Lean diagnostic objects are a Day 2 task. */
+/** Process result with recognized diagnostics and original process output. */
 export interface CheckResult {
   status: CheckStatus
   exitCode: number | null
-  diagnostics: readonly never[]
+  diagnostics: Diagnostic[]
   stdout: string
   stderr: string
   durationMs: number
@@ -160,9 +161,11 @@ export async function checkFile(request: CheckRequest, options: CheckOptions = {
       const status = reason ?? (code === 0 ? 'success' : code !== null ? 'compilation_failed' : 'execution_error')
       const defaultMessage = status === 'success' ? 'Lean4 check passed.'
         : status === 'compilation_failed' ? 'Lean4 check failed.' : `Process ended without an exit code (signal: ${signal}).`
+      const stdout = Buffer.concat(chunks.stdout).toString('utf8')
+      const stderr = Buffer.concat(chunks.stderr).toString('utf8')
       resolve(finish({
         ...base, status, exitCode: launchFailed ? null : code, command, cleanupError, outputTruncated: truncated,
-        stdout: Buffer.concat(chunks.stdout).toString('utf8'), stderr: Buffer.concat(chunks.stderr).toString('utf8'),
+        stdout, stderr, diagnostics: [...parseDiagnostics(stdout), ...parseDiagnostics(stderr)],
         message: message || defaultMessage,
       }))
     })

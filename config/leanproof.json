@@ -1,0 +1,6 @@
+{
+  "projectDir": "./demo",
+  "timeoutMs": 10000,
+  "lakeExecutable": "lake",
+  "maxOutputBytes": 1048576
+}

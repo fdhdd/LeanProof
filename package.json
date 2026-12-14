@@ -1,24 +1,39 @@
 {
-  "name": "leanproof-day1",
-  "version": "0.1.0",
+  "name": "leanproof",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./dist/plugin.js", "./checker": "./dist/checker.js" },
+  "exports": {
+    ".": "./dist/plugin.js",
+    "./checker": "./dist/checker.js"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "node dist/cli.js",
-    "test": "node --test tests/checker.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/checker.test.mjs tests/diagnostics.test.mjs tests/plugin.test.mjs",
     "plugin:smoke": "node scripts/plugin-smoke.mjs",
     "verify": "node scripts/verify.mjs",
     "day1": "node scripts/day1.mjs",
     "demo:reset": "node scripts/reset-demo.mjs",
-    "dsh": "dsh"
+    "dsh": "dsh",
+    "day2": "node scripts/day2.mjs",
+    "agent:demo": "node scripts/verify-day2.mjs",
+    "tool:check": "node scripts/tool-check.mjs"
   },
-  "engines": { "node": ">=24.9.0" },
+  "engines": {
+    "node": ">=24.9.0"
+  },
   "dependencies": {
     "@deepseek-ai/cordis": "4.1.0",
     "@deepseek-ai/dsh": "0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "3.19.0"
+    "@deepseek-ai/schemastery": "3.19.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5"
   },
-  "devDependencies": { "@types/node": "24.10.0", "typescript": "5.9.3" }
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.5"
+  }
 }
