@@ -1,5 +1,41 @@
 # LeanProof
 
+## 直接安装 Web 插件 · v0.5.0
+
+[下载 dsh-leanproof-0.5.0.tgz](https://github.com/fdhdd/LeanProof/raw/main/downloads/dsh-leanproof-0.5.0.tgz) · [SHA-256 校验值](downloads/dsh-leanproof-0.5.0.tgz.sha256)
+
+安装包内含六个工具、定理索引和练习项目。无需克隆仓库或编译 TypeScript。已在 Windows、Node 24.19.0、DSH 0.2.2-rc.5、pnpm 12.29.0、Lean 4.35.0 验证。包声明的 DSH 版本精确限定到该版本。确保 pnpm、elan 和 lake 在 PATH 中可用。
+
+已有匹配的 DSH Web 时，先关闭运行中的服务。在安装包所在目录打开 PowerShell，保留原始 tgz 文件，无需解压。
+
+```powershell
+dsh --version
+elan toolchain install leanprover/lean4:v4.35.0
+dsh plugin --profile web add ./dsh-leanproof-0.5.0.tgz
+dsh web
+```
+
+没有全局 dsh 命令时可用 npm 安装固定版本，或使用下方源码路线。首次使用 Web 时可先运行一次 dsh web 初始化 Web 配置，再按 Ctrl+C 退出后安装。
+
+```powershell
+npm.cmd install -g @deepseek-ai/dsh@0.2.2-rc.5
+```
+
+配置模型后新建会话，选择 **LeanProof**（dsh-leanproof）。建议发送以下请求。
+
+> 请分别用 lean_check 和 lean_verify 检查 Placeholder.lean，展示警告和严格验证结果。
+
+预期普通检查返回 success 并显示 sorry 警告，严格验证返回 rejected。然后尝试下方 Showcase.lean 修正示例。该预设默认使用 DSH_HOME 下的 leanproof/demo-v1，未设置时通常在用户目录的 .dsh 下。启动时只补充缺失文件。重新演示可先备份并移走 Showcase.lean，再重启 Web。卸载会保留练习文件。
+
+```powershell
+dsh plugin --profile web remove dsh-leanproof
+```
+
+开发者可在根目录执行 npm.cmd ci 和 npm.cmd run bundle 重新生成安装包及校验文件。bundle/ 下包含组合包声明、Web 预设及入口。根目录是开发工程，直接安装请使用上面的 tgz。
+
+## 源码与两场汇报
+
+
 在 DSH 中检查 Lean 4 证明，并用真实编译结果验证修改。仓库保留两个可独立演示的版本，共用根目录安装的依赖。
 
 | 版本 | 位置 | 内容 |

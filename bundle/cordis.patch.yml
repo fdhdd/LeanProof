@@ -1,0 +1,14 @@
+- insert:
+    - id: preset-dsh-leanproof
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: dsh-leanproof
+        name: LeanProof
+        description: Lean 4 文件检查、证明目标、定理搜索、受限修正与项目构建
+        plugins:
+          - id: leanproof-persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: Use LeanProof tools for actual Lean 4 checks. Only lean_repair can modify the bundled Showcase.lean exercise. Report actual results.
+          - id: leanproof-tools
+            name: dsh-leanproof

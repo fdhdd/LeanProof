@@ -22,7 +22,8 @@
     "day3": "node scripts/day3.mjs",
     "stages:verify": "node scripts/verify-stages.mjs",
     "agent:repeat": "node scripts/verify-day3-agent.mjs",
-    "demo:record": "node scripts/record-demo.mjs"
+    "demo:record": "node scripts/record-demo.mjs",
+    "bundle": "node scripts/pack-bundle.mjs"
   },
   "engines": {
     "node": ">=24.9.0"
@@ -30,14 +31,14 @@
   "dependencies": {
     "@deepseek-ai/cordis": "4.1.0",
     "@deepseek-ai/dsh": "0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "3.19.0",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
     "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.5"
+    "@deepseek-ai/schemastery": "3.19.0"
   },
   "devDependencies": {
-    "@types/node": "24.10.0",
-    "typescript": "5.9.3",
     "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.5"
+    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.5",
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3"
   }
 }

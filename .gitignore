@@ -9,3 +9,5 @@ reports/
 *.patch.yml
 materials/demo/
 *.tmp
+
+!bundle/cordis.patch.yml
