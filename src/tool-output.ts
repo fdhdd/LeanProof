@@ -28,10 +28,17 @@ export const resultSchema = {
 
 /** Renders bounded model feedback; full process output remains in the canonical result. */
 export function renderResult(result: CheckResult): string {
-  if (result.status === 'success') return `Lean4 检查通过。退出码 0，耗时 ${result.durationMs} ms。`
+  const format = (items: CheckResult["diagnostics"]) => items.slice(0, 5).map(d =>
+    `${d.file ?? 'Lean4'}${d.line === null ? '' : `:${d.line}:${d.column}`} [${d.severity}]\n${d.message.slice(0, 1200)}`).join('\n\n')
+  if (result.status === 'success') {
+    const summary = `Lean4 检查通过。退出码 0，耗时 ${result.durationMs} ms。`
+    const warnings = result.diagnostics.filter(d => d.severity === 'warning')
+    if (!warnings.length) return summary
+    const limit = warnings.length > 5 ? '（仅展示前 5 条）' : ''
+    return `${summary}共 ${warnings.length} 条警告${limit}。\n${format(warnings)}`
+  }
   if (result.status === 'compilation_failed') {
-    const details = result.diagnostics.slice(0, 5).map(d =>
-      `${d.file ?? 'Lean4'}${d.line === null ? '' : `:${d.line}:${d.column}`} [${d.severity}]\n${d.message.slice(0, 1200)}`).join('\n\n')
+    const details = format(result.diagnostics)
     return 'Lean4 检查未通过（compilation_failed）。\n' +
       (details || (result.stdout + '\n' + result.stderr).slice(0, 2000)) +
       '\n请先定位问题；修正后再次调用 lean_check 验证。修正证明时保持目标命题不变。'

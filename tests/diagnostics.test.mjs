@@ -31,3 +31,16 @@ test('compiler feedback includes location and asks for verification after a proo
   assert.match(text, /再次调用 lean_check/)
   assert.match(text, /命题不变/)
 })
+
+test('successful checks show warnings without turning them into errors', () => {
+  const base = { status: 'success', durationMs: 20, diagnostics: [] }
+  assert.equal(renderResult(base), 'Lean4 检查通过。退出码 0，耗时 20 ms。')
+  const diagnostics = parseDiagnostics('info: unrelated\nPlaceholder.lean:1:8: warning: declaration uses sorry')
+  const text = renderResult({ ...base, diagnostics })
+  assert.match(text, /检查通过.*1 条警告/)
+  assert.match(text, /Placeholder.lean:1:8 \[warning\]\ndeclaration uses sorry/)
+  assert.doesNotMatch(text, /unrelated/)
+  const many = renderResult({ ...base, diagnostics: Array(6).fill(diagnostics[1]) })
+  assert.match(many, /6 条警告（仅展示前 5 条）/)
+  assert.equal(many.match(/\[warning\]/g).length, 5)
+})
